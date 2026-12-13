@@ -4,81 +4,177 @@ import '../../../app/theme/theme.dart';
 
 class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({super.key});
+
   @override
   Widget build(BuildContext context) => Scaffold(
+        backgroundColor: white,
         body: SafeArea(
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(24, 28, 24, 18),
-            child: Column(children: [
-              const Spacer(),
-              const Text('Darul Irfan',
+            padding: const EdgeInsets.fromLTRB(24, 20, 24, 20),
+            child: Column(
+              children: [
+                const Spacer(flex: 2),
+                const _ImpactMosaic(),
+                const SizedBox(height: 38),
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                  decoration: BoxDecoration(
+                    color: white,
+                    border: Border.all(color: const Color(0xffd8dfde)),
+                    borderRadius: BorderRadius.circular(999),
+                  ),
+                  child: const Text(
+                    'Give or Rise Funds',
+                    style: TextStyle(
+                      color: darkGray,
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 22),
+                Text(
+                  'Fund a Better\nTomorrow',
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.displaySmall?.copyWith(
+                        color: dark,
+                        fontSize: 46,
+                        height: .96,
+                        letterSpacing: -1.8,
+                      ),
+                ),
+                const SizedBox(height: 22),
+                const Text(
+                  'Make a real difference with Wafd.',
+                  textAlign: TextAlign.center,
                   style: TextStyle(
-                      fontSize: 36, fontWeight: FontWeight.w900, color: ink)),
-              const Text('Islamic Academy · Pandikkad',
-                  style: TextStyle(color: Color(0xff56706d))),
-              const SizedBox(height: 34),
-              const _Mosaic(),
-              const SizedBox(height: 34),
-              Text('Small contributions.\nBrighter futures.',
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context)
-                      .textTheme
-                      .displaySmall
-                      ?.copyWith(fontSize: 35)),
-              const SizedBox(height: 12),
-              const Text(
-                  'Join a community making education possible, one thoughtful contribution at a time.',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(color: Color(0xff657a78), height: 1.4)),
-              const Spacer(),
-              FilledButton(
+                    color: darkGray,
+                    fontSize: 17,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+                const Spacer(flex: 3),
+                FilledButton(
                   onPressed: () => context.go('/'),
-                  child: const Text('Get started  →')),
-              const SizedBox(height: 6),
-              TextButton(
-                  onPressed: () => context.go('/?signedIn=true'),
-                  child: const Text('Already registered?  Log in')),
-              OutlinedButton(
-                  style: OutlinedButton.styleFrom(
-                      minimumSize: const Size.fromHeight(52),
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16))),
-                  onPressed: () => context.go('/'),
-                  child: const Text('Continue as guest')),
-            ]),
+                  child: const Text('Get Started'),
+                ),
+              ],
+            ),
           ),
         ),
       );
 }
 
-class _Mosaic extends StatelessWidget {
-  const _Mosaic();
+class _ImpactMosaic extends StatelessWidget {
+  const _ImpactMosaic();
+
   @override
   Widget build(BuildContext context) => SizedBox(
-        height: 245,
-        child: GridView.count(
-          physics: const NeverScrollableScrollPhysics(),
-          crossAxisCount: 2,
-          mainAxisSpacing: 10,
-          crossAxisSpacing: 10,
-          children: const [
-            _Tile(Icons.menu_book_rounded, Color(0xffdff5ef)),
-            _Tile(Icons.volunteer_activism_rounded, Color(0xfffff0d9)),
-            _Tile(Icons.mosque_rounded, Color(0xffbde8df)),
-            _Tile(Icons.eco_rounded, Color(0xffe7f5dc)),
+        width: 276,
+        height: 292,
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Column(
+              children: [
+                const _PhotoTile(
+                  asset: 'assets/images/campus-assembly.png',
+                  width: 132,
+                  height: 190,
+                  alignment: Alignment.centerLeft,
+                ),
+                const SizedBox(height: 10),
+                const _AssetTile(
+                  asset: 'assets/images/Hand-drawn donation icons.png',
+                  width: 132,
+                  height: 92,
+                  background: mint,
+                  padding: 12,
+                ),
+              ],
+            ),
+            const SizedBox(width: 10),
+            Column(
+              children: [
+                const _AssetTile(
+                  asset: 'assets/images/heart icons.png',
+                  width: 134,
+                  height: 122,
+                  background: linkWater,
+                ),
+                const SizedBox(height: 10),
+                const _PhotoTile(
+                  asset: 'assets/images/campus-group.png',
+                  width: 134,
+                  height: 160,
+                  alignment: Alignment.center,
+                ),
+              ],
+            ),
           ],
         ),
       );
 }
 
-class _Tile extends StatelessWidget {
-  final IconData icon;
-  final Color color;
-  const _Tile(this.icon, this.color);
+class _PhotoTile extends StatelessWidget {
+  final String asset;
+  final double width;
+  final double height;
+  final Alignment alignment;
+
+  const _PhotoTile({
+    required this.asset,
+    required this.width,
+    required this.height,
+    required this.alignment,
+  });
+
+  @override
+  Widget build(BuildContext context) => ClipRRect(
+        borderRadius: BorderRadius.circular(28),
+        child: Image.asset(
+          asset,
+          width: width,
+          height: height,
+          fit: BoxFit.cover,
+          alignment: alignment,
+          filterQuality: FilterQuality.high,
+        ),
+      );
+}
+
+class _AssetTile extends StatelessWidget {
+  final String asset;
+  final double width;
+  final double height;
+  final Color background;
+  final double padding;
+
+  const _AssetTile({
+    required this.asset,
+    required this.width,
+    required this.height,
+    required this.background,
+    this.padding = 22,
+  });
+
   @override
   Widget build(BuildContext context) => Container(
+        width: width,
+        height: height,
         decoration: BoxDecoration(
-            color: color, borderRadius: BorderRadius.circular(28)),
-        child: Icon(icon, size: 68, color: teal),
+          color: background,
+          borderRadius: BorderRadius.circular(28),
+          border: Border.all(color: const Color(0xffd8dfde)),
+        ),
+        child: Padding(
+          padding: EdgeInsets.all(padding),
+          child: Image.asset(
+            asset,
+            fit: BoxFit.contain,
+            filterQuality: FilterQuality.high,
+          ),
+        ),
       );
 }

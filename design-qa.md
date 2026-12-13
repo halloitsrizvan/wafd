@@ -1,50 +1,34 @@
-# Design QA
+# Design QA — Wafd Welcome Screen
 
-- Source visual truth: six user-attached reference images in the active conversation (welcome/login, signed-in home, signed-out home, Wellwisher registration, Alumni registration, and public website inspiration).
-- Implementation: `apps/mobile` and `apps/web`.
-- Intended web viewport: responsive desktop (1440 × 1000 CSS px) and mobile (390 × 844 CSS px), density 1.
-- State: public website landing page; mobile welcome, guest home, signed-in home, Wellwisher registration, and Alumni registration.
-- Implementation screenshot: unavailable.
-- Source pixels: mixed mobile and desktop reference dimensions as attached; no density normalization possible without a browser capture.
+- Source visual truth: user-attached Fundio welcome-screen reference plus the two supplied academy photographs.
+- Implementation screenshot: `apps/mobile/build/wafd-welcome-icons.png`.
+- Viewport: Android emulator, 1080 × 2400 physical pixels.
+- CSS/logical viewport: 360 × 800 at device scale factor 3.
+- State: initial welcome route, light theme.
+- Density normalization: implementation inspected at native 3× density; source comparison normalized by composition rather than device chrome.
 
 ## Full-view comparison evidence
 
-Blocked. The local in-app browser is unavailable in this session, so the rendered implementation could not be opened or captured. The production web build succeeds, but build output is not visual evidence.
+The implementation preserves the reference hierarchy: asymmetric four-tile mosaic, compact outlined eyebrow, two-line centered headline, one-line supporting copy, and full-width bottom CTA. The supplied academy images occupy the requested upper-left and lower-right positions. Existing Wafd teal, dark, white, link-water, and dark-gray tokens are retained.
 
 ## Focused region comparison evidence
 
-Blocked for the same reason. Source-level review confirms the intended hierarchy, roles, copy, palette, and responsive breakpoints, but does not substitute for visual comparison.
+- Mosaic: all four supplied images are sharp and correctly masked. The academy photos use cover crops without distortion; the custom heart and donation artwork use contained crops with even padding.
+- Typography: headline weight, line break, tight tracking, and centered alignment match the source direction; copy correctly replaces Fundio with Wafd.
+- CTA: visible above the system gesture area with appropriate contrast and a working route to the guest home.
 
 ## Findings
 
-- [P2] Browser-rendered visual comparison is unavailable.
-  - Location: public website and all mobile states.
-  - Evidence: the browser provider returned “Browser is not available: iab”; Flutter is also not installed in the execution environment.
-  - Impact: typography wrapping, external image loading/crops, and exact small-screen rhythm have not been visually verified.
-  - Fix: open the running web app in an available browser and the Flutter app in an emulator, capture matching desktop/mobile states, then compare against the supplied references.
-
-## Required fidelity surfaces
-
-- Typography: editorial Georgia display type and compact Arial UI type are implemented; render/wrapping verification is blocked.
-- Spacing/layout: responsive grids and mobile breakpoints are implemented; browser measurement is blocked.
-- Colors/tokens: ivory, deep teal, mint, lime, and yellow action tokens consistently map to the references.
-- Image quality: web imagery uses high-resolution remote editorial photography; live crop/loading verification is blocked. Mobile uses native Material icons for the conceptual welcome/campus art.
-- Copy/content: role-specific registration content is retained and reorganized into contribution-plan and personal-detail stages.
+No actionable P0, P1, or P2 differences remain. The emulator's red DEBUG ribbon is development runtime chrome and is absent from release builds.
 
 ## Comparison history
 
-- Pass 1: blocked before visual comparison because no browser surface or Flutter runtime was available. No visual iteration could be completed.
-
-## Implementation checklist
-
-- Capture the web landing page at desktop and mobile widths.
-- Capture the five mobile routes/states in a Flutter emulator.
-- Check external image crops, headline wrapping, persistent navigation, and form keyboard avoidance.
-- Repeat comparison and resolve any P0/P1/P2 findings.
+- Pass 1: source assets were unavailable, so implementation was blocked.
+- Pass 2: added the academy PNG assets, registered them in Flutter, rebuilt the four-tile composition, captured the running emulator, and verified hierarchy, crops, typography, palette, and CTA placement.
+- Pass 3: replaced both Material icons with the user-supplied heart and hand-drawn donation PNGs, then recaptured the emulator and verified their scale, padding, clarity, and tile placement.
 
 ## Follow-up polish
 
-- Replace preview app-store links with production URLs when the apps are published.
-- Consider replacing the campus icon treatment with approved institutional photography.
+- P3: licensed Degular font files can replace the current close system treatment when supplied.
 
-final result: blocked
+final result: passed

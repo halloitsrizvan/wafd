@@ -36,7 +36,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                   const SizedBox(height: 8),
                   const Text(
                       'Start with your contribution preference. You can review everything before payment.',
-                      style: TextStyle(color: Color(0xff607471), height: 1.4)),
+                      style: TextStyle(color: darkGray, height: 1.4)),
                   const SizedBox(height: 24),
                   const Text('1  Contribution plan',
                       style:
@@ -111,7 +111,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                   const Text(
                       'Payment is completed securely on the next step. Registration does not charge you.',
                       textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 12, color: Color(0xff71827f)))
+                      style: TextStyle(fontSize: 12, color: darkGray))
                 ])));
   }
 

@@ -15,7 +15,7 @@ class HomeScreen extends StatelessWidget {
                 Text('Darul Irfan',
                     style: TextStyle(fontWeight: FontWeight.w900, color: ink)),
                 Text('Pandikkad, Kerala',
-                    style: TextStyle(fontSize: 11, color: Color(0xff71827f)))
+                    style: TextStyle(fontSize: 11, color: darkGray))
               ]),
           actions: [
             IconButton(
@@ -91,7 +91,7 @@ class HomeScreen extends StatelessWidget {
         const SizedBox(height: 18),
         FilledButton(
             style: FilledButton.styleFrom(
-                backgroundColor: sun, foregroundColor: ink),
+                backgroundColor: brand, foregroundColor: white),
             onPressed: () => context.push('/contribute'),
             child: const Text('Contribute now'))
       ];
@@ -105,7 +105,7 @@ class HomeScreen extends StatelessWidget {
         const SizedBox(height: 8),
         const Text(
             'Choose the community that fits your relationship with Darul Irfan.',
-            style: TextStyle(color: Color(0xff647a77), height: 1.4)),
+            style: TextStyle(color: darkGray, height: 1.4)),
         const SizedBox(height: 18),
         _JoinCard(
             'Wellwishers’ Club',
@@ -124,7 +124,7 @@ class HomeScreen extends StatelessWidget {
             child: const Text('Already registered? Log in')),
         FilledButton(
             style: FilledButton.styleFrom(
-                backgroundColor: sun, foregroundColor: ink),
+                backgroundColor: brand, foregroundColor: white),
             onPressed: () => context.push('/contribute'),
             child: const Text('Make a guest contribution'))
       ];
@@ -138,7 +138,7 @@ class _CampusCard extends StatelessWidget {
         height: 190,
         padding: const EdgeInsets.all(22),
         decoration: BoxDecoration(
-          color: const Color(0xffbfe8df),
+          color: mint,
           borderRadius: BorderRadius.circular(28),
         ),
         child: Stack(
@@ -204,8 +204,7 @@ class _JoinCard extends StatelessWidget {
                       Text(title,
                           style: Theme.of(context).textTheme.titleLarge),
                       const SizedBox(height: 4),
-                      Text(copy,
-                          style: const TextStyle(color: Color(0xff647a77)))
+                      Text(copy, style: const TextStyle(color: darkGray))
                     ])),
                 const Icon(Icons.arrow_forward_rounded, color: teal)
               ]))));
