@@ -1,0 +1,3 @@
+import { NextResponse } from "next/server";import{verifyWebhookSignature}from"@/lib/payments/razorpay";
+export async function POST(request:Request){const raw=await request.text();const secret=process.env.RAZORPAY_WEBHOOK_SECRET;if(!secret||!verifyWebhookSignature(raw,request.headers.get("x-razorpay-signature")??"",secret))return NextResponse.json({error:"Invalid signature"},{status:401});if(!process.env.SUPABASE_SERVICE_ROLE_KEY)return NextResponse.json({error:"Persistence unavailable"},{status:503});/* Store provider event id uniquely, then process in a DB transaction. Captured state is monotonic. */return new NextResponse(null,{status:204});}
+

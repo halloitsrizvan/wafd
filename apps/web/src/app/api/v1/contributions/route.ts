@@ -1,0 +1,3 @@
+import { NextResponse } from "next/server"; import { contributionSchema } from "@/lib/validation/contribution"; import { createDemo } from "@/lib/demo/store";
+export async function POST(request:Request){if(process.env.NEXT_PUBLIC_APP_MODE==="real")return NextResponse.json({error:"Real persistence requires Supabase configuration"},{status:503});const parsed=contributionSchema.safeParse(await request.json().catch(()=>null));if(!parsed.success)return NextResponse.json({error:"Invalid contribution",issues:parsed.error.flatten()},{status:400});const row=createDemo({name:parsed.data.name,option:parsed.data.option,amountPaise:parsed.data.amountPaise});return NextResponse.json({id:row.id,accessToken:row.token,status:row.status},{status:201});}
+

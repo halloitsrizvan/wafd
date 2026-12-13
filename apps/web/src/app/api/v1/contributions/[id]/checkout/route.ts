@@ -1,0 +1,3 @@
+import { NextResponse } from "next/server"; import { getDemo,demoContributions } from "@/lib/demo/store";
+export async function POST(request:Request,{params}:{params:Promise<{id:string}>}){if(process.env.NODE_ENV==="production"||process.env.NEXT_PUBLIC_APP_MODE==="real")return NextResponse.json({error:"Demo confirmation unavailable"},{status:404});const {id}=await params;const token=request.headers.get("authorization")?.replace(/^Bearer /,"")??"";const row=getDemo(id,token);if(!row)return NextResponse.json({error:"Not found"},{status:404});const confirmed={...row,status:"captured" as const,receiptNumber:`DEMO-${new Date().getFullYear()}-${id.slice(0,8).toUpperCase()}`};demoContributions.set(id,confirmed);return NextResponse.json({status:confirmed.status});}
+

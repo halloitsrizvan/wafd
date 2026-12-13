@@ -1,0 +1,43 @@
+openapi: 3.1.0
+info: { title: Darul Irfan Contributions API, version: 0.1.0 }
+servers: [{ url: /api/v1 }]
+paths:
+  /contribution-options:
+    get:
+      operationId: listContributionOptions
+      responses: { '200': { description: Active options } }
+  /contributions:
+    post:
+      operationId: createContribution
+      parameters: [{ in: header, name: Idempotency-Key, schema: { type: string, format: uuid } }]
+      responses: { '201': { description: Contribution and scoped access credential }, '400': { description: Invalid input }, '429': { description: Rate limited } }
+  /contributions/{id}/checkout:
+    post:
+      operationId: createCheckout
+      security: [{ contributionToken: [] }]
+      parameters: [{ in: path, name: id, required: true, schema: { type: string, format: uuid } }]
+      responses: { '200': { description: Existing or new Razorpay order } }
+  /payments/verify:
+    post:
+      operationId: verifyPayment
+      responses: { '202': { description: Verification started or completed } }
+  /contributions/{id}/status:
+    get:
+      operationId: getContributionStatus
+      security: [{ contributionToken: [] }]
+      parameters: [{ in: path, name: id, required: true, schema: { type: string, format: uuid } }]
+      responses: { '200': { description: Server-authoritative status }, '404': { description: Not found } }
+  /contributions/{id}/receipt:
+    get:
+      operationId: getReceipt
+      security: [{ contributionToken: [] }]
+      parameters: [{ in: path, name: id, required: true, schema: { type: string, format: uuid } }]
+      responses: { '200': { description: PDF receipt }, '409': { description: Payment not confirmed } }
+  /webhooks/razorpay:
+    post:
+      operationId: razorpayWebhook
+      responses: { '204': { description: Accepted }, '401': { description: Invalid signature } }
+components:
+  securitySchemes:
+    contributionToken: { type: http, scheme: bearer, description: High-entropy contribution-scoped credential }
+

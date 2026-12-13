@@ -1,0 +1,10 @@
+node_modules/
+.next/
+.dart_tool/
+.flutter-plugins*
+build/
+coverage/
+.env
+.env.local
+*.log
+
