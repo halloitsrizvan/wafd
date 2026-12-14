@@ -10,8 +10,8 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@supabase/ssr": "latest",
-    "@supabase/supabase-js": "latest",
+    "@neon/auth": "^0.8.2",
+    "@neondatabase/serverless": "^1.2.2",
     "next": "latest",
     "react": "latest",
     "react-dom": "latest",
@@ -28,4 +28,3 @@
     "vitest": "latest"
   }
 }
-

@@ -1,6 +1,7 @@
 node_modules/
 .next/
 .dart_tool/
+.dart-appdata/
 .flutter-plugins*
 build/
 coverage/
